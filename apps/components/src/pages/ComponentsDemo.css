@@ -1,0 +1,21 @@
+.demo { padding: 1.5rem; max-width: 860px; display: flex; flex-direction: column; gap: 1.25rem; }
+
+.demo__heading { font-size: 1.6rem; color: #1e293b; margin: 0; }
+.demo__sub     { color: #64748b; font-size: 0.85rem; margin: 0.25rem 0 0; }
+
+.demo__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.demo__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 600px) {
+  .demo__grid { grid-template-columns: 1fr; }
+}

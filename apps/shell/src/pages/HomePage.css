@@ -1,0 +1,39 @@
+.home { max-width: 900px; }
+
+.home__heading { font-size: 1.8rem; margin: 0 0 0.4rem; color: #1e293b; }
+.home__sub { color: #64748b; margin: 0 0 2rem; }
+
+.home__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.home__card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.15s, transform 0.15s;
+  position: relative;
+}
+
+.home__card:hover {
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transform: translateY(-2px);
+}
+
+.home__badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-bottom: 0.75rem;
+}
+
+.home__card-title { font-size: 1.1rem; margin: 0 0 0.4rem; color: #1e293b; }
+.home__card-desc  { font-size: 0.85rem; color: #64748b; margin: 0; line-height: 1.5; }

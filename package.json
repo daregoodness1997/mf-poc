@@ -1,0 +1,39 @@
+{
+  "name": "mf-template",
+  "version": "1.0.0",
+  "description": "Microfrontend template using Module Federation — React, Vue, Angular",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "build:utils":           "npm run build -w apps/shared-utils",
+    "build:auth":            "npm run build -w apps/auth",
+    "build:components":      "npm run build -w apps/components",
+    "build:dashboard":       "npm run build -w apps/dashboard",
+    "build:charts":          "npm run build -w apps/charts",
+    "build:sales":           "npm run build -w apps/sales",
+    "build:vue-components":  "npm run build -w apps/vue-components",
+    "build:ng-components":   "npm run build -w apps/ng-components",
+    "build:shell":           "npm run build -w apps/shell",
+    "build:all":             "npm run build:utils && npm run build:auth && npm run build:components && npm run build:dashboard && npm run build:charts && npm run build:sales && npm run build:vue-components && npm run build:ng-components && npm run build:shell",
+
+    "preview:auth":          "npm run preview -w apps/auth",
+    "preview:components":    "npm run preview -w apps/components",
+    "preview:dashboard":     "npm run preview -w apps/dashboard",
+    "preview:utils":         "npm run preview -w apps/shared-utils",
+    "preview:sales":         "npm run preview -w apps/sales",
+    "preview:vue-components":"npm run preview -w apps/vue-components",
+
+    "dev:shell":             "npm run dev -w apps/shell",
+    "dev:charts":            "npm run start -w apps/charts",
+    "dev:ng-components":     "npm run start -w apps/ng-components",
+
+    "start": "concurrently --kill-others-on-fail --names \"utils,auth,comp,dash,charts,sales,vue-comp,ng-comp,shell\" \"npm run preview:utils\" \"npm run preview:auth\" \"npm run preview:components\" \"npm run preview:dashboard\" \"npm run dev:charts\" \"npm run preview:sales\" \"npm run preview:vue-components\" \"npm run dev:ng-components\" \"npm run dev:shell\"",
+
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
